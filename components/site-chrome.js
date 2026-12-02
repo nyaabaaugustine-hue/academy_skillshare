@@ -110,7 +110,7 @@ export function SiteFooter({ showMap = true } = {}) {
         </div>
         <div className="footer-bottom section-wrap">
           <span>© {new Date().getFullYear()} SkillBridge. All rights reserved.</span>
-          <div><a href="/contact">Privacy</a><a href="/contact">Child safeguarding</a><a href="/contact">Terms</a></div>
+          <div><a href="/privacy">Privacy</a><a href="/child-safeguarding">Child safeguarding</a><a href="/terms">Terms</a></div>
           <b>LEARN TODAY. INNOVATE TOMORROW.</b>
         </div>
       </footer>
