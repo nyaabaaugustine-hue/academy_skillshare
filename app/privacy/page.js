@@ -2,7 +2,7 @@ import { SiteFooter, SiteHeader } from "../../components/site-chrome";
 
 export const metadata = {
   title: "Privacy Policy | SkillBridge Academy",
-  description: "How SkillBridge Academy handles your data: no personal information collected, learning data stays on your device.",
+  description: "How SkillBridge Academy collects, uses, shares and deletes data, including children's data, and how to delete your account.",
 };
 
 const muted = { color: "var(--muted)", lineHeight: 1.7 };
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <div className="inner-hero-content">
             <div className="eyebrow"><span />LEGAL</div>
             <h1>Privacy <em>Policy.</em></h1>
-            <p>Last updated: 2 December 2026. How SkillBridge Academy handles your data.</p>
+            <p>Last updated: 2 December 2026. Applies to the SkillBridge Academy Android app and website.</p>
           </div>
         </section>
 
@@ -24,79 +24,82 @@ export default function PrivacyPage() {
           <article style={{ marginBottom: 24 }}>
             <h2>Summary</h2>
             <ul className="ip-check-list">
-              <li><span>The app does not collect personal information such as your name, email address, phone number, or location.</span></li>
-              <li><span>Learning data (drafts, submissions, progress) stays on your device unless you choose to submit work.</span></li>
-              <li><span>The app contains no ads, no analytics, and no crash-reporting SDKs.</span></li>
-              <li><span>This policy also covers the SkillBridge Academy website, which uses a small number of third-party services (see Third parties and Cookies).</span></li>
-              <li><span>There are no in-app purchases and no links out of the app.</span></li>
+              <li><span>SkillBridge Academy teaches Python to learners aged 8 to 17.</span></li>
+              <li><span>You can use the app as a guest without an account. Guest drafts and progress stay on the device.</span></li>
+              <li><span>If you create an account we collect your name, email address and a parent or guardian email address, plus your learning progress.</span></li>
+              <li><span>We do not show advertising, we do not sell personal data, and we do not use advertising or analytics SDKs in the app.</span></li>
+              <li><span>You can delete your account and its data at any time, in the app or on our <a href="/delete-account">account deletion page</a>.</span></li>
             </ul>
           </article>
 
           <article style={{ marginBottom: 24 }}>
-            <h2>Information the app handles</h2>
-            <h3>Stored on your device only</h3>
-            <ul className="ip-check-list">
-              <li><span>Draft code you type in the editor.</span></li>
-              <li><span>Submitted code and a submission queue (queued while offline, sent when you reconnect).</span></li>
-              <li><span>Exercise cache and your progress.</span></li>
-              <li><span>Preferences such as theme, font size, and tab width.</span></li>
-              <li><span>A randomly generated local identifier (learnerRef) used to label your progress. It is not derived from your identity or device.</span></li>
-            </ul>
-            <p style={{ ...muted, fontStyle: "italic", fontSize: 13, marginTop: 8 }}>
-              These are stored in a local database and in standard app preferences on your device. They are not encrypted at rest; anyone with access to an unlocked device could read them.
-            </p>
-            <h3>Sent to our servers</h3>
-            <p style={muted}>When you submit work, the app sends a submission payload containing only: submissionId, exerciseId, exerciseVersion, your code, and a timestamp. No personal data is included.</p>
+            <h2>What we collect, and why</h2>
+
+            <h3>Account details (only if you create an account)</h3>
+            <p style={muted}>Name, email address, password, account type (learner or parent/guardian) and, for learners, a parent or guardian email address. We use these to sign you in, to invite a parent or guardian to follow progress, and to email progress reports. Passwords are handled by our sign-in provider and are not readable by us.</p>
+
+            <h3>Learning data</h3>
+            <p style={muted}>Course steps completed, scores, attempts and timestamps are saved to your account so progress follows you across devices. When you tap Submit, the code you wrote is sent to our servers so it can be reviewed. Drafts, the offline submission queue and preferences are stored on your device.</p>
+
+            <h3>Leaderboard</h3>
+            <p style={muted}>If you take part, your display name, scores and an optional profile photo are shown to other learners on a public leaderboard. Please use a nickname and not your full name, and do not upload a photo that shows other people.</p>
+
+            <h3>AI tutor</h3>
+            <p style={muted}>When a signed-in learner uses the online AI tutor, we send the questions they type, the recent conversation, their display name and a short summary of their progress (such as topics they find difficult) to our tutor service, which runs on Cloudflare Workers AI, to generate an answer. If the learner chooses to attach a screenshot, that image is also sent, after a confirmation. Do not include names, passwords or other private information. When not signed in or offline, a built-in tutor answers on the device and nothing is sent.</p>
+
             <h3>Notifications</h3>
-            <p style={muted}>If your school or guardian sends announcements, the app receives them through Firebase Cloud Messaging. The app stores the announcement title, body, and read state so it can show them in the in-app inbox.</p>
+            <p style={muted}>We store a device notification token (Firebase Cloud Messaging, Google) so we can deliver announcements, and the announcement text and read status. Learning reminders are scheduled on your device.</p>
+
             <h3>Microphone</h3>
-            <p style={muted}>The app can use the microphone for speech-to-text input. Audio is processed for input only; it is not recorded or stored.</p>
-            <h3>Guardian view</h3>
-            <p style={muted}>A parent or guardian can view a read-only summary of a learner's progress. Editing is not available from that view.</p>
+            <p style={muted}>If you tap the voice button and allow it, the app uses the microphone so your phone's speech recognition service (for example Google) can turn what you say into text. We do not record or store audio.</p>
+
+            <h3>Photos</h3>
+            <p style={muted}>The app only accesses a picture you choose yourself, such as a screenshot for the AI tutor or a leaderboard photo.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
-            <h2>Data we do not collect</h2>
-            <p style={muted}>We do not collect names, email addresses, phone numbers, precise or approximate location, photos, videos, health data, financial data, or web browsing history. The app does not use advertising networks or analytics services. The website uses privacy-focused, cookieless page analytics (Cloudflare Web Analytics) when enabled.</p>
+            <h2>What we do not collect</h2>
+            <p style={muted}>We do not collect phone numbers, home addresses, precise or approximate location, contacts, health or financial data, or advertising identifiers. The app contains no advertising and no in-app purchases.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
             <h2>Children</h2>
-            <p style={muted}>SkillBridge Academy is designed for learners aged 8-17. We do not knowingly collect personal information from children. If you believe a child has provided personal information to us, contact us at the address below and we will delete it.</p>
+            <p style={muted}>SkillBridge Academy is designed for learners aged 8 to 17. Learners provide only the details described above. A parent or guardian email address is requested so a parent can follow progress and receive reports. A parent or guardian may contact us at any time to review, correct or delete a child's data. We do not use children's data for advertising, and we do not sell it.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
-            <h2>Third parties</h2>
-            <p style={muted}>Firebase Cloud Messaging (Google) is used to deliver announcements. Google's privacy policy applies to that service. Cloudflare Web Analytics (website only) provides cookieless page-view counts when enabled. Cloudflare Turnstile (website only) protects forms from automated abuse. Cloudinary hosts images shown on the website. Google Maps is embedded on the contact page. Google Fonts are downloaded at build time and self-hosted; no runtime request to Google is made. Neon provides the database and learner authentication behind the website. No advertising networks are used.</p>
+            <h2>Who we share data with</h2>
+            <p style={muted}>We share data only with service providers that run the product, under their own privacy terms: Neon (database and sign-in), Vercel (website and API hosting), Cloudflare (AI tutor, security checks and optional cookieless website analytics), Google Firebase Cloud Messaging (notifications), Cloudinary (images and lesson video) and our email delivery provider (progress reports). Public leaderboard entries are visible to other learners. Learners may be shown links to Python documentation or YouTube videos by the tutor; these open outside the app and are governed by those sites' policies. We do not sell personal data.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
-            <h2>Cookies</h2>
-            <p style={muted}>The website sets an HttpOnly session cookie when you sign in to a learner account (Neon Auth) and an HttpOnly admin session cookie for staff. Cloudflare Turnstile may set cookies required for its verification. Cloudflare Web Analytics is cookieless and does not identify individual visitors. The learner app does not use cookies.</p>
+            <h2>Security</h2>
+            <p style={muted}>Data is sent over encrypted (HTTPS) connections. The sign-in session is kept in the device's secure storage. Drafts and cached lessons saved on the device are not encrypted at rest, so anyone with access to an unlocked device could read them.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
-            <h2>Your choices</h2>
+            <h2>Retention and deleting your data</h2>
             <ul className="ip-check-list">
-              <li><span>Clear local data: Settings -&gt; Clear local data removes drafts, the submission queue, and the local learner reference in one action.</span></li>
-              <li><span>Notifications: you can disable notifications for the app in your device settings.</span></li>
-              <li><span>Microphone: you can revoke microphone permission in your device settings; speech-to-text will stop working but the rest of the app continues.</span></li>
+              <li><span><strong>Delete your account:</strong> in the app go to Settings, then Delete account. Or visit <a href="/delete-account">skillbridgeacademy.tech/delete-account</a>. This deletes your login, name, email, guardian email, course progress and notification registrations from our servers.</span></li>
+              <li><span><strong>Clear local data:</strong> Settings, then Clear local data, removes drafts and the submission queue from the device.</span></li>
+              <li><span><strong>Leaderboard and submitted code:</strong> email us and we will remove them. Submitted code is otherwise kept for as long as your school or programme requires.</span></li>
+              <li><span>Some records may be kept for a short period in backups, or where the law requires, and are then deleted.</span></li>
             </ul>
           </article>
 
           <article style={{ marginBottom: 24 }}>
-            <h2>Data retention</h2>
-            <p style={muted}>Local data is retained until you clear it or uninstall the app. Submitted work is retained on our servers for as long as your school or programme requires; contact your school or the address below to request deletion.</p>
+            <h2>Cookies (website)</h2>
+            <p style={muted}>The website sets an HttpOnly session cookie when you sign in, and an HttpOnly admin cookie for staff. Cloudflare Turnstile may set cookies needed for verification. Cloudflare Web Analytics is cookieless. The Android app does not use advertising cookies.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
             <h2>Changes to this policy</h2>
-            <p style={muted}>We may update this policy. The 'Last updated' date at the top will change when we do. Continued use of the app after a change means you accept the updated policy.</p>
+            <p style={muted}>We may update this policy. The "Last updated" date will change when we do, and we will tell signed-in users about significant changes.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
             <h2>Contact</h2>
-            <p style={muted}>Questions about this policy: support@skillbridgeacademy.tech</p>
+            <p style={muted}>Questions, or requests to access or delete data: support@skillbridgeacademy.tech</p>
           </article>
         </section>
       </main>

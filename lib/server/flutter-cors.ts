@@ -24,8 +24,7 @@ export function corsHeaders(request: Request): Headers | null {
   const headers = new Headers();
   if (!origin) return headers;
   const allowed =
-    origin === allowedFlutterOrigin ||
-    (!allowedFlutterOrigin && isSameOrigin(request, origin));
+    origin === allowedFlutterOrigin || isSameOrigin(request, origin);
   if (!allowed) return null;
   headers.set("Access-Control-Allow-Origin", origin);
   headers.set("Access-Control-Allow-Credentials", "true");
