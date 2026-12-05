@@ -1379,6 +1379,28 @@
   .admin-panel {
     padding: 17px;
   }
+
+  .admin-actions,
+  .admin-actions form {
+    width: 100%;
+  }
+
+  .admin-actions .admin-button {
+    width: 100%;
+  }
+
+  .admin-grid input,
+  .admin-grid textarea,
+  .admin-grid select,
+  .admin-form input,
+  .admin-form textarea,
+  .admin-form select {
+    width: 100%;
+  }
+
+  .admin-table {
+    min-width: 620px;
+  }
 }
 
 @media (max-width: 430px) {
