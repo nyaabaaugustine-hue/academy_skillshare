@@ -119,7 +119,7 @@ export default async function Home({ searchParams }) {
   return (
     <main>
       <SiteHeader />
-      <HomeHero />
+      <HomeHero featuredCourseTitle={course.title} />
 
     <section className="about-section" id="about">
       <div className="about-image">
@@ -140,11 +140,11 @@ export default async function Home({ searchParams }) {
       </aside>
     </section>
 
-      <section className="impact-strip" aria-label="Our impact">
-        <div><strong>01</strong><span><b>Children reached</b><small>Growing digital confidence</small></span></div>
-        <div><strong>02</strong><span><b>Schools supported</b><small>Bringing learning closer</small></span></div>
-        <div><strong>03</strong><span><b>Tech workshops</b><small>Learning by doing</small></span></div>
-        <div><strong>04</strong><span><b>Student projects</b><small>Ideas made real</small></span></div>
+      <section className="impact-strip" aria-label="Learning areas">
+        <div><span><b>Digital literacy</b><small>Confidence with technology</small></span></div>
+        <div><span><b>Creative computing</b><small>Learning through making</small></span></div>
+        <div><span><b>Coding and robotics</b><small>Guided practical learning</small></span></div>
+        <div><span><b>Innovation</b><small>Ideas explored step by step</small></span></div>
       </section>
 
       <section className="programmes section-wrap" id="programmes">
@@ -194,12 +194,12 @@ export default async function Home({ searchParams }) {
             />
             <span className="featured-badge">
               <span className="featured-badge-dot" aria-hidden="true" />
-              UPCOMING COURSE
+              {course.id ? "FEATURED COURSE" : "COHORT DATE TO BE ANNOUNCED"}
             </span>
             <div className="featured-media-meta">
               <span>
                 <small>STARTS</small>
-                <strong>{course.startDateLabel}</strong>
+                <strong>{course.id ? course.startDateLabel : "Date to be announced"}</strong>
               </span>
               <span>
                 <small>DURATION</small>
@@ -213,7 +213,7 @@ export default async function Home({ searchParams }) {
           </div>
 
           <div className="featured-copy">
-            <SectionEyebrow>ENROLMENT OPEN</SectionEyebrow>
+            <SectionEyebrow>{course.id ? "FEATURED COURSE" : "COURSE DETAILS TO BE CONFIRMED"}</SectionEyebrow>
             <h2>
               {courseLead} {courseAccent ? <span>{courseAccent}</span> : null}
             </h2>
@@ -354,18 +354,16 @@ export default async function Home({ searchParams }) {
 
       <section className="student-hub section-wrap" id="student-hub">
         <div className="hub-copy">
-          <SectionEyebrow>STUDENT INNOVATION HUB</SectionEyebrow>
-          <h2>Big ideas can start <span>small.</span></h2>
-          <p>Give young creators a place to explore technology, share projects and celebrate what they have built.</p>
-          <a className="button button-outline" href="#contact">Explore student projects <Arrow /></a>
-        </div>
-        <div className="student-showcase">
-          <div className="project-tiles">
-            <div className="project-tile tile-one"><span>01 / ROBOTICS</span><b>Build. Test. Improve.</b></div>
-            <div className="project-tile tile-two"><span>02 / CODING</span><b>Turn logic into ideas.</b></div>
-            <div className="project-tile tile-three"><span>03 / CREATIVITY</span><b>Imagine what’s possible.</b></div>
+          <SectionEyebrow>LEARNER APP</SectionEyebrow>
+          <h2>Continue learning in the <span>SkillBridge app.</span></h2>
+          <p>Open the learner app to access your SkillBridge learning experience.</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="/downloads/skillsbridge-1.0.0-beta.apk" download>Download for Android <Arrow /></a>
+            <a className="button button-outline" href="/app/index.html?v=2">Open the web app <Arrow /></a>
           </div>
-          <div className="phone-stage" aria-label="Phone preview placeholder for the app screenshot">
+        </div>
+        <div className="student-showcase app-preview-showcase">
+          <div className="phone-stage" aria-label="SkillBridge learner app preview">
             <div className="phone-device">
               <div className="phone-speaker" />
               <div className="phone-screen">
@@ -378,16 +376,6 @@ export default async function Home({ searchParams }) {
               <div className="phone-home-indicator" />
             </div>
             <span className="phone-caption">SKILLBRIDGE APP PREVIEW</span>
-            <div className="hero-actions" style={{ justifyContent: "center", marginTop: 14, gap: 10, flexWrap: "wrap" }}>
-              <a className="button button-primary button-small" href="/downloads/skillsbridge-1.0.0-beta.apk" download style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-                Download for Android
-              </a>
-              <a className="button button-glass button-small" href="/app/index.html?v=2" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.417 2.2-1.243 3.13-.998 1.115-2.205 1.76-3.515 1.654-.03-.14-.046-.287-.046-.44 0-1.094.476-2.265 1.32-3.23.422-.48.96-.88 1.613-1.2.654-.315 1.272-.49 1.854-.523.012.203.017.406.017.61zM20.5 17.08c-.585 1.35-.867 1.953-1.62 3.148-1.05 1.665-2.53 3.74-4.366 3.755-1.63.015-2.05-1.06-4.263-1.048-2.213.012-2.675 1.067-4.306 1.052-1.835-.016-3.24-1.886-4.29-3.55-2.94-4.66-3.245-10.13-1.435-13.03 1.285-2.057 3.314-3.262 5.223-3.262 1.942 0 3.163 1.065 4.77 1.065 1.558 0 2.507-1.067 4.754-1.067 1.7 0 3.5.926 4.783 2.527-4.202 2.303-3.52 8.304.55 10.41z"/></svg>
-                Open web app
-              </a>
-            </div>
           </div>
         </div>
       </section>
@@ -434,7 +422,7 @@ export default async function Home({ searchParams }) {
           </div>
           <div className="registration-form-panel">
             <SectionEyebrow>START A SCHOOL ENQUIRY</SectionEyebrow>
-            <h2>Register your school</h2>
+            <h2>Tell us about your school</h2>
             <p>Share a few details so our team can learn how to support your students.</p>
             {schoolStatus === "received" ? (
               <p className="form-note form-note-ok" role="status">
@@ -474,7 +462,7 @@ export default async function Home({ searchParams }) {
                 <input id="contact-phone" name="phone" type="tel" autoComplete="tel" />
               </div>
               <div className="form-field">
-                <label htmlFor="learner-count">Learners to register</label>
+                <label htmlFor="learner-count">Approximate number of learners</label>
                 <select id="learner-count" name="learner_count" defaultValue="" required>
                   <option value="" disabled>Select an estimate</option>
                   <option>1–25</option>
@@ -498,7 +486,7 @@ export default async function Home({ searchParams }) {
               </div>
               <div className="form-field-wide">
                 <TurnstileWidget siteKey={cloudflarePublicConfig().turnstileSiteKey} action="school-enquiry" />
-                <button className="button button-primary school-submit" type="submit">Submit school enquiry <span aria-hidden="true" className="arrow">↗</span></button>
+                <button className="button button-primary school-submit" type="submit">Send school enquiry <span aria-hidden="true" className="arrow">↗</span></button>
               </div>
             </form>
           </div>
@@ -540,8 +528,8 @@ export default async function Home({ searchParams }) {
               </article>
             ) : (
               <div className="showcase-empty">
-                <h3>Your project could be here</h3>
-                <p>Build something with your Python or coding skills and get featured on SkillBridge.</p>
+                <h3>No learner projects are published yet</h3>
+                <p>Published learner projects will appear here. You can submit a project for review on the rewards page.</p>
                 <a className="button button-primary button-small" href="/rewards#submit-project">Submit a project <span className="arrow">↗</span></a>
               </div>
             )}

@@ -57,7 +57,7 @@ test('layout mounts floating AI button', () => {
 
 test('hero includes Python for Beginners CTA', () => {
   const s = read('components/home-hero.js');
-  assert.match(s, /Join Python for Beginners/);
+  assert.match(s, /Explore \{featuredCourseTitle\}/);
   assert.match(s, /#featured-course/);
 });
 
