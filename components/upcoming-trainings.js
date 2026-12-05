@@ -6,6 +6,8 @@ import EnquiryButton from "./enquiry-popup";
 import { upcomingTrainings as fallbackTrainings } from "../lib/upcoming-trainings";
 
 function Card({ item }) {
+  const date = item.id && item.date ? item.date : "Date to be announced";
+
   return (
     <article className="upcoming-card">
       <div className="upcoming-card-media">
@@ -14,7 +16,7 @@ function Card({ item }) {
       </div>
       <div className="upcoming-card-body">
         <div className="upcoming-card-meta">
-          <span>{item.date}</span>
+          <span>{date}</span>
           <span>{item.duration}</span>
           <span>{item.format}</span>
         </div>
@@ -24,10 +26,10 @@ function Card({ item }) {
           className="button button-primary upcoming-card-btn"
           enquiryType="Programmes and courses"
           programme={`${item.title} (${item.type === "BOOTCAMP" ? "Bootcamp" : "Training"})`}
-          title={`Register for ${item.title}`}
-          description={`Share your details and our team will send you registration information for ${item.title}.`}
+          title={`Ask about ${item.title}`}
+          description={`Ask our team about current dates and registration details for ${item.title}.`}
         >
-          View &amp; register <span aria-hidden="true" className="arrow">↗</span>
+          Ask about this training <span aria-hidden="true" className="arrow">↗</span>
         </EnquiryButton>
       </div>
     </article>
@@ -80,17 +82,13 @@ export default function UpcomingTrainings({ trainings }) {
       <div className="section-wrap">
         <div className="upcoming-heading">
           <div>
-            <div className="eyebrow"><span />UPCOMING TRAININGS &amp; BOOTCAMPS</div>
+            <div className="eyebrow"><span />TRAININGS &amp; BOOTCAMPS</div>
             <h2>Learn by doing. <span>Grow by building.</span></h2>
             <p>
-              Explore upcoming trainings and bootcamps designed to give young learners practical,
-              guided experience in technology and innovation.
+              Browse training and bootcamp options, and ask our team about current dates and registration.
             </p>
           </div>
-          <div className="upcoming-heading-note">
-            <span className="upcoming-live-dot" aria-hidden="true" />
-            Registration open
-          </div>
+          <div className="upcoming-heading-note">Ask us about schedules</div>
         </div>
       </div>
 

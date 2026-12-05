@@ -28,14 +28,15 @@ export default function SettingsPage() {
           <div className="ip-panel">
             <div className="eyebrow"><span />APP</div>
             <h2>SkillBridge Learning App</h2>
-            <p>Install SkillBridge on your phone or tablet so you can learn anytime, even with a spotty connection.</p>
+            <p>Use SkillBridge on your phone or tablet. Android learners can download the app package, and other devices can use the web app.</p>
             <div className="ip-check-list">
-              <li><b>Install on Android</b><span>Download the APK and install it directly on your Android device.</span></li>
+              <li><b>Android app package</b><span>Download and install the Android app package on your device.</span></li>
               <li><b>Install on iOS</b><span>Open the app in Safari, tap Share, then “Add to Home Screen.”</span></li>
-              <li><b>PWA offline support</b><span>The app caches assets so lessons keep working when you’re offline.</span></li>
+              <li><b>Web app</b><span>Open the SkillBridge learner app in your browser.</span></li>
             </div>
             <div className="hero-actions" style={{ marginTop: 16 }}>
               <a className="button button-primary button-small" href="/downloads/skillsbridge-1.0.0-beta.apk" download>Download Android APK <span className="arrow">→</span></a>
+              <a className="button button-outline button-small" href="/app/index.html?v=2">Open web app <span className="arrow">→</span></a>
             </div>
           </div>
           <div className="ip-panel ip-panel-accent">

@@ -678,3 +678,26 @@ button.enquiry-plain{border:0;background:none;padding:0;color:inherit;font:inher
 @keyframes premium-loader-slide{0%{left:-35%}50%{left:100%}100{left:-35%}}
 @keyframes premium-loader-arrow{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,9px)}}
 @media(prefers-reduced-motion:reduce){.premium-loader__ring,.premium-loader__logo,.premium-loader__panel,.premium-loader__glow,.premium-loader__arrow{animation:none!important;transition:none!important}}
+
+/* Public-site accessibility and responsive refinements */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #78b5ff;outline-offset:3px}
+.hero-content{padding-bottom:96px}
+.hero-caption{left:5.2%;right:auto;max-width:42%;bottom:27px}
+.hero-tertiary{background:transparent;border-color:transparent;color:#fff;padding-inline:12px;text-decoration:underline;text-underline-offset:4px}
+.hero-tertiary:hover{background:rgba(255,255,255,.1)}
+.hero-controls{bottom:22px}
+.student-showcase.app-preview-showcase{grid-template-columns:1fr;justify-items:center}
+.ai-fab-wrap{right:18px;bottom:max(18px,env(safe-area-inset-bottom))}
+.ai-fab{width:62px;height:62px}
+.ai-fab-img{width:60px;height:60px}
+.upcoming-heading-note{white-space:normal}
+@media(max-width:650px){
+  .hero-content{padding:220px 22px 88px}
+  .hero-controls{right:18px;bottom:15px}
+  .hero-actions{gap:7px}
+  .hero-actions .button{min-height:44px}
+  .upcoming-heading{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:22px}
+  .upcoming-heading-note{align-self:flex-start}
+  .programme-body{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button:hover{transform:none}}
