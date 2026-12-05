@@ -36,11 +36,22 @@ test('hero controls avoid overlap and respect reduced-motion preference', () => 
   assert.match(styles, /\.hero-content\{padding-bottom:96px\}/);
 });
 
-test('floating tutor stays available without auto-opening reminders', () => {
+test('AI tutor CTA stays available without overlapping page content', () => {
   const tutor = read('app/components/AiFloatingButton.js');
+  const styles = read('app/globals.css');
   assert.match(tutor, /href=\{HREF\}/);
   assert.match(tutor, /aria-label="Open SkillBridge AI tutor"/);
   assert.doesNotMatch(tutor, /PROMPTS|ai-fab-bubble|setInterval/);
+  assert.match(styles, /\.ai-fab-wrap\{position:relative/);
+  assert.doesNotMatch(styles, /\.ai-fab-wrap\{position:fixed/);
+});
+
+test('premium loader becomes non-interactive while leaving and has a removal fallback', () => {
+  const loader = read('app/components/premium-loader.js');
+  const styles = read('app/globals.css');
+  assert.match(loader, /const remove = setTimeout\(\(\) => setMounted\(false\), 2200\)/);
+  assert.match(loader, /event\.propertyName === "opacity"/);
+  assert.match(styles, /\.premium-loader\.is-leaving\{[^}]*pointer-events:none/);
 });
 
 test('public pages link to the tracked APK and omit fabricated project tiles', () => {
