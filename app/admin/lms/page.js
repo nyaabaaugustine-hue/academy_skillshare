@@ -245,7 +245,10 @@ export default async function AdminLmsPage({ searchParams }) {
         <h2>Courses ({courses.length})</h2>
 
         {courses.length === 0 ? (
-          <p className="admin-empty">No courses yet.</p>
+          <div className="admin-empty-state">
+            <span aria-hidden="true">▷</span>
+            <p className="admin-empty">No courses are in the catalogue yet. Add a course above to make it available to learners.</p>
+          </div>
         ) : (
           <ul className="admin-list">
             {courses.map((course) => (
@@ -295,7 +298,7 @@ export default async function AdminLmsPage({ searchParams }) {
                 </details>
 
                 <div className="admin-actions">
-                  <form action="/api/admin/lms" method="post">
+                  <form action="/api/admin/lms" method="post" data-confirm={course.published ? "Hide this course from the LMS?" : "Publish this course to the LMS?"}>
                     <input type="hidden" name="id" value={course.id} />
                     <input
                       type="hidden"
@@ -306,7 +309,7 @@ export default async function AdminLmsPage({ searchParams }) {
                       {course.published ? "Hide from LMS" : "Publish to LMS"}
                     </button>
                   </form>
-                  <form action="/api/admin/lms" method="post">
+                  <form action="/api/admin/lms" method="post" data-confirm={course.featured ? "Remove this course from the homepage spotlight?" : "Feature this course on the homepage?"}>
                     <input type="hidden" name="id" value={course.id} />
                     <input
                       type="hidden"
@@ -317,7 +320,7 @@ export default async function AdminLmsPage({ searchParams }) {
                       {course.featured ? "Remove spotlight" : "Feature on homepage"}
                     </button>
                   </form>
-                  <form action="/api/admin/lms" method="post">
+                  <form action="/api/admin/lms" method="post" data-confirm={`Delete "${course.title}"? This cannot be undone.`}>
                     <input type="hidden" name="id" value={course.id} />
                     <input type="hidden" name="intent" value="delete" />
                     <button type="submit" className="admin-button admin-button-danger">

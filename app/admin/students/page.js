@@ -53,7 +53,12 @@ function QuickStatus({ student }) {
   return (
     <div className="admin-actions">
       {STATUSES.filter((status) => status.value !== student.status).map((status) => (
-        <form action="/api/admin/students" method="post" key={status.value}>
+        <form
+          action="/api/admin/students"
+          method="post"
+          key={status.value}
+          data-confirm={status.value === "active" ? "Reactivate this learner account?" : `Set this learner account to ${statusLabel(status.value)}?`}
+        >
           <input type="hidden" name="intent" value="status" />
           <input type="hidden" name="user_id" value={student.user_id} />
           <input type="hidden" name="status" value={status.value} />
@@ -199,7 +204,7 @@ export default async function AdminStudentsPage({ searchParams }) {
           <small>{stats.active_sessions} active sessions</small>
         </article>
         <article className="admin-stat">
-          <span>Learning now</span>
+          <span>Accounts with activity</span>
           <strong>{stats.learning}</strong>
           <small>{stats.steps} steps completed</small>
         </article>
@@ -281,7 +286,7 @@ export default async function AdminStudentsPage({ searchParams }) {
                           {link.email ? <> · {link.email}</> : null} · {link.relationship} ·{" "}
                           {link.status}
                         </span>
-                        <form action="/api/admin/students" method="post">
+                        <form action="/api/admin/students" method="post" data-confirm={`Unlink guardian ${link.name || "account"} from this learner?`}>
                           <input type="hidden" name="intent" value="unlink" />
                           <input type="hidden" name="user_id" value={student.user_id} />
                           <input type="hidden" name="link_id" value={link.id} />
