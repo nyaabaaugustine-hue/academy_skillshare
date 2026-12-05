@@ -20,6 +20,10 @@ export default function AccountClient() {
   const [newPassword, setNewPassword] = useState("");
   const [sessions, setSessions] = useState([]);
   const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [progress, setProgress] = useState([]);
+  const [progressEvents, setProgressEvents] = useState([]);
+  const [progressLoaded, setProgressLoaded] = useState(false);
+  const [progressError, setProgressError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -27,12 +31,13 @@ export default function AccountClient() {
       try {
         const res = await fetch("/api/account", { cache: "no-store", credentials: "include" });
         const data = await res.json().catch(() => ({}));
-        if (!cancelled && res.ok) {
+        if (!cancelled) {
+          if (!res.ok) throw new Error(data?.error || "Could not load your account.");
           setAccount(data?.user ?? null);
           setName(data?.user?.name ?? "");
         }
-      } catch {
-        setError("Could not load your account.");
+      } catch (err) {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Could not load your account.");
       } finally {
         if (!cancelled) setLoaded(true);
       }
@@ -54,6 +59,33 @@ export default function AccountClient() {
       }
     })();
   }, [account]);
+
+  useEffect(() => {
+    if (!account) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/progress", { cache: "no-store", credentials: "include" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error === "unauthorized" ? "Sign in again to view progress." : "Progress is unavailable right now.");
+        if (!cancelled) {
+          setProgress(Array.isArray(data.progress) ? data.progress : []);
+          setProgressEvents(Array.isArray(data.events) ? data.events : []);
+        }
+      } catch (err) {
+        if (!cancelled) setProgressError(err instanceof Error ? err.message : "Progress is unavailable right now.");
+      } finally {
+        if (!cancelled) setProgressLoaded(true);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [account]);
+
+  function stepLabel(stepId) {
+    return String(stepId || "Learning activity")
+      .replace(/[_-]+/g, " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  }
 
   async function updateProfile(event) {
     event.preventDefault();
@@ -200,6 +232,47 @@ export default function AccountClient() {
     <div style={{ display: "grid", gap: 16 }}>
       {error ? <p style={{ color: "#f87171", fontSize: 13, margin: 0 }}>{error}</p> : null}
       {success ? <p style={{ color: "#10b981", fontSize: 13, margin: 0 }}>{success}</p> : null}
+
+      <section className="admin-panel">
+        <h2>Learning progress</h2>
+        {!progressLoaded ? (
+          <p className="admin-muted" role="status">Loading your learning progress…</p>
+        ) : progressError ? (
+          <p className="admin-alert admin-alert-error" role="alert">{progressError}</p>
+        ) : progress.length === 0 ? (
+          <div className="admin-empty-state">
+            <span aria-hidden="true">↗</span>
+            <p className="admin-empty">No completed steps yet. Open the learner app to begin a lesson or practice challenge.</p>
+          </div>
+        ) : (
+          <div style={{ display: "grid", gap: 10 }}>
+            {progress.map((item) => (
+              <article key={item.stepId} className="admin-record" style={{ margin: 0 }}>
+                <div className="admin-record-head">
+                  <div>
+                    <h3>{stepLabel(item.stepId)}</h3>
+                    <p className="admin-record-meta">{item.attempts} {item.attempts === 1 ? "attempt" : "attempts"} · best score {item.bestScore}%</p>
+                  </div>
+                  <strong style={{ color: "#0f7a43" }}>{item.bestScore}%</strong>
+                </div>
+                <div className="admin-progress" aria-label={`${stepLabel(item.stepId)}: ${item.bestScore}% complete`}>
+                  <span style={{ width: `${Math.min(100, Math.max(0, item.bestScore))}%` }} />
+                </div>
+              </article>
+            ))}
+            {progressEvents.length > 0 ? (
+              <p className="admin-record-meta">
+                Latest activity: {stepLabel(progressEvents[progressEvents.length - 1].stepId)} — {progressEvents[progressEvents.length - 1].score}%.
+              </p>
+            ) : null}
+          </div>
+        )}
+        <div className="hero-actions" style={{ marginTop: 12, gap: 10, flexWrap: "wrap" }}>
+          <a className="admin-button admin-button-primary" href="/app/index.html?v=2" target="_blank" rel="noreferrer">Open learner app ↗</a>
+          <Link className="admin-button admin-button-quiet" href="/rewards">Rewards & certificates</Link>
+          <Link className="admin-button admin-button-quiet" href="/leaderboard">Leaderboard</Link>
+        </div>
+      </section>
 
       <section className="admin-panel">
         <h2>Profile</h2>

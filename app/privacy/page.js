@@ -51,7 +51,7 @@ export default function PrivacyPage() {
             <p style={muted}>We store a device notification token (Firebase Cloud Messaging, Google) so we can deliver announcements, and the announcement text and read status. Learning reminders are scheduled on your device.</p>
 
             <h3>Microphone</h3>
-            <p style={muted}>If you tap the voice button and allow it, the app uses the microphone so your phone's speech recognition service (for example Google) can turn what you say into text. We do not record or store audio.</p>
+            <p style={muted}>If you tap the voice button and allow it, the app uses the microphone so your phone&apos;s speech recognition service (for example Google) can turn what you say into text. We do not record or store audio.</p>
 
             <h3>Photos</h3>
             <p style={muted}>The app only accesses a picture you choose yourself, such as a screenshot for the AI tutor or a leaderboard photo.</p>
@@ -64,17 +64,17 @@ export default function PrivacyPage() {
 
           <article style={{ marginBottom: 24 }}>
             <h2>Children</h2>
-            <p style={muted}>SkillBridge Academy is designed for learners aged 8 to 17. Learners provide only the details described above. A parent or guardian email address is requested so a parent can follow progress and receive reports. A parent or guardian may contact us at any time to review, correct or delete a child's data. We do not use children's data for advertising, and we do not sell it.</p>
+            <p style={muted}>SkillBridge Academy is designed for learners aged 8 to 17. Learners provide only the details described above. A parent or guardian email address is requested so a parent can follow progress and receive reports. A parent or guardian may contact us at any time to review, correct or delete a child&apos;s data. We do not use children&apos;s data for advertising, and we do not sell it.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
             <h2>Who we share data with</h2>
-            <p style={muted}>We share data only with service providers that run the product, under their own privacy terms: Neon (database and sign-in), Vercel (website and API hosting), Cloudflare (AI tutor, security checks and optional cookieless website analytics), Google Firebase Cloud Messaging (notifications), Cloudinary (images and lesson video) and our email delivery provider (progress reports). Public leaderboard entries are visible to other learners. Learners may be shown links to Python documentation or YouTube videos by the tutor; these open outside the app and are governed by those sites' policies. We do not sell personal data.</p>
+            <p style={muted}>We share data only with service providers that run the product, under their own privacy terms: Neon (database and sign-in), Vercel (website and API hosting), Cloudflare (AI tutor, security checks and optional cookieless website analytics), Google Firebase Cloud Messaging (notifications), Cloudinary (images and lesson video) and our email delivery provider (progress reports). Public leaderboard entries are visible to other learners. Learners may be shown links to Python documentation or YouTube videos by the tutor; these open outside the app and are governed by those sites&apos; policies. We do not sell personal data.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
             <h2>Security</h2>
-            <p style={muted}>Data is sent over encrypted (HTTPS) connections. The sign-in session is kept in the device's secure storage. Drafts and cached lessons saved on the device are not encrypted at rest, so anyone with access to an unlocked device could read them.</p>
+            <p style={muted}>Data is sent over encrypted (HTTPS) connections. The sign-in session is kept in the device&apos;s secure storage. Drafts and cached lessons saved on the device are not encrypted at rest, so anyone with access to an unlocked device could read them.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
 
           <article style={{ marginBottom: 24 }}>
             <h2>Changes to this policy</h2>
-            <p style={muted}>We may update this policy. The "Last updated" date will change when we do, and we will tell signed-in users about significant changes.</p>
+            <p style={muted}>We may update this policy. The &quot;Last updated&quot; date will change when we do, and we will tell signed-in users about significant changes.</p>
           </article>
 
           <article style={{ marginBottom: 24 }}>
