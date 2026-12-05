@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { getAdminSession } from "../../lib/admin-auth";
 import AdminNav from "./admin-nav";
+import AdminConfirmation from "../../components/admin-confirmation";
 import "./admin.css";
 
 export const metadata = {
@@ -40,6 +41,7 @@ export default async function AdminLayout({ children }) {
 
   return (
     <div className="admin-shell">
+      <AdminConfirmation />
       <aside className="admin-side">
         <a className="admin-brand" href="/admin" aria-label="SkillBridge admin home">
           <span className="admin-brand-mark" aria-hidden="true">
