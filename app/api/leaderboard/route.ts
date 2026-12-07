@@ -48,6 +48,17 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  // Rankings are reviewed and published by staff from the console
+  // (/console/rankings). Automatic uploads from the app and the website are
+  // OFF unless LEADERBOARD_AUTO_INGEST=true is set deliberately, so no learner's
+  // name or photo can reach the public board without approval.
+  if (process.env.LEADERBOARD_AUTO_INGEST !== "true") {
+    return NextResponse.json(
+      { error: "Rankings are published by SkillBridge staff." },
+      { status: 410, headers: { "cache-control": "no-store" } },
+    );
+  }
+
   // The app path is unauthenticated (identified only by a device reference), so
   // throttle by client IP before doing any work. 60 saves per minute is
   // generous for a classroom sharing one NAT, and still stops a single abuser.

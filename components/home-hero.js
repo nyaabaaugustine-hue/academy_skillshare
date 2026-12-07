@@ -39,26 +39,17 @@ const slides = [
   }
 ];
 
-export default function HomeHero({ featuredCourseTitle = "Python for Beginners" }) {
+export default function HomeHero() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduceMotion(mediaQuery.matches);
-    update();
-    mediaQuery.addEventListener?.("change", update);
-    return () => mediaQuery.removeEventListener?.("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (paused || reduceMotion) return undefined;
+    if (paused) return undefined;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [paused, reduceMotion]);
+  }, [paused]);
 
   const slide = slides[active];
   const showSlide = (index) => setActive((index + slides.length) % slides.length);
@@ -82,15 +73,15 @@ export default function HomeHero({ featuredCourseTitle = "Python for Beginners" 
       >
         <span className="sr-only">{slide.alt}</span>
         <div className="photo-overlay" />
-        <div className="hero-content" id="hero-slide-content" aria-live="polite">
+        <div className="hero-content" aria-live="polite">
           <div className="hero-kicker"><span className="kicker-line" />{slide.kicker}</div>
           <h1>{slide.title}</h1>
           <p>{slide.description}</p>
           <div className="hero-actions">
-            <a className="button button-green" href="#featured-course">Explore {featuredCourseTitle} <span aria-hidden="true" className="arrow">↗</span></a>
+            <a className="button button-green" href="#featured-course">Join Python for Beginners <span aria-hidden="true" className="arrow">↗</span></a>
             <a className="button button-glass" href="/programmes">Explore programmes</a>
             <EnquiryButton
-              className="button hero-tertiary"
+              className="button button-glass"
               enquiryType="Volunteering"
               title="Become a volunteer"
               description="Tell us a little about yourself and how you would like to help young learners."
@@ -101,15 +92,14 @@ export default function HomeHero({ featuredCourseTitle = "Python for Beginners" 
           <div className="hero-note"><span className="note-dot" /> Learning today. Leading tomorrow.</div>
         </div>
         <div className="hero-caption">{slide.caption}</div>
-        <div className="hero-controls" role="group" aria-label="Choose a highlight">
+        <div className="hero-controls" aria-label="Choose a highlight">
           <button type="button" className="hero-arrow" aria-label="Previous slide" onClick={() => showSlide(active - 1)}>←</button>
           {slides.map((item, index) => (
             <button
               type="button"
               key={item.kicker}
               className={`hero-dot${index === active ? " is-active" : ""}`}
-              aria-label={`Show highlight: ${item.kicker}`}
-              aria-controls="hero-slide-content"
+              aria-label={`Show slide ${index + 1}`}
               aria-current={index === active ? "true" : undefined}
               onClick={() => showSlide(index)}
             />

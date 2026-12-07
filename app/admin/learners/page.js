@@ -186,7 +186,7 @@ export default async function AdminLearnersPage({ searchParams }) {
                   </form>
                 </details>
 
-                <form action="/api/admin/learners" method="post" className="admin-actions" data-confirm={`Remove ${learner.full_name} from the learner pipeline? This cannot be undone.`}>
+                <form action="/api/admin/learners" method="post" className="admin-actions">
                   <input type="hidden" name="intent" value="delete" />
                   <input type="hidden" name="id" value={learner.id} />
                   <button type="submit" className="admin-button admin-button-danger">

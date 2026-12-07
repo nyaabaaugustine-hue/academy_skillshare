@@ -7,36 +7,23 @@ const LOGO_URL =
 
 export default function PremiumLoader() {
   const [phase, setPhase] = useState("hidden"); // hidden | visible | leaving
-  const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
     const show = setTimeout(() => setPhase("visible"), 60);
     const hide = setTimeout(() => setPhase("leaving"), 1500);
-    const remove = setTimeout(() => setMounted(false), 2200);
     return () => {
       clearTimeout(show);
       clearTimeout(hide);
-      clearTimeout(remove);
     };
   }, []);
 
-  if (!mounted || phase === "hidden") return null;
+  if (phase === "hidden") return null;
 
   return (
     <div
       className={`premium-loader ${phase === "visible" ? "is-visible" : "is-leaving"}`}
-      onTransitionEnd={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          event.propertyName === "opacity" &&
-          phase === "leaving"
-        ) {
-          setMounted(false);
-        }
-      }}
-      role={phase === "visible" ? "status" : undefined}
-      aria-label={phase === "visible" ? "Loading SkillBridge" : undefined}
-      aria-hidden={phase !== "visible"}
+      role="status"
+      aria-label="Loading SkillBridge"
     >
       <div className="premium-loader__panel">
         <div className="premium-loader__glow" aria-hidden="true" />

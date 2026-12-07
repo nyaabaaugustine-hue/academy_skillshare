@@ -191,13 +191,13 @@ export default async function RewardsPage() {
         <section className="inner-content section-wrap">
           <div className="inner-section-heading">
             <div className="eyebrow"><span />LEARNER PROJECT SHOWCASE</div>
-            <h2>Learner project showcase</h2>
-            <p>Published learner projects appear here.</p>
+            <h2>Built by SkillBridge learners</h2>
+            <p>Real projects created by learners using the skills they’ve gained. This is where learning becomes visible impact.</p>
           </div>
           {projects.length === 0 ? (
             <div className="showcase-empty">
-              <h3>No learner projects are published yet</h3>
-              <p>Published learner projects will appear here. You can submit a project for review.</p>
+              <h3>Showcase coming alive</h3>
+              <p>As learners complete projects, we’ll feature them here. Want to be among the first? Build something, submit it, and inspire the next learner.</p>
               <EnquiryButton className="button button-primary" enquiryType="General enquiry" title="Submit your project" description="Share your project details, what you built, and the skills you used. Our team will review it for the showcase.">
                 Submit your project <span className="arrow">↗</span>
               </EnquiryButton>

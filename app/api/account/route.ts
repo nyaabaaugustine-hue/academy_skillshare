@@ -152,6 +152,17 @@ export async function DELETE(request: Request) {
       }
     }
 
+    // Safety reports about AI answers stay (moderation needs them) but are
+    // detached from the deleted account.
+    try {
+      await sql.query(
+        `UPDATE public.tutor_reports SET user_id = NULL WHERE user_id = $1`,
+        [userId],
+      );
+    } catch (error) {
+      if (!isMissingTable(error)) throw error;
+    }
+
     // The website leaderboard row is keyed 'web:<auth user id>'. Entries made
     // by the app are keyed by an anonymous device reference that is public on
     // the board, so they are removed on request by email, never by this route.

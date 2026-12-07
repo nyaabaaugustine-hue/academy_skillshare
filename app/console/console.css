@@ -1,0 +1,121 @@
+/*
+ * SkillBridge staff console styles (shadcn/ui tokens on Tailwind v4).
+ *
+ * Deliberately NOT the full `@import "tailwindcss"`: that pulls in Tailwind's
+ * global "preflight" reset, which would restyle the public site and the old
+ * /admin pages. Only the theme and the utility classes are imported, and the
+ * few base rules the console needs are scoped to `.console` with :where() so
+ * they never out-rank a utility class.
+ */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+/* shadcn design tokens (neutral + SkillBridge teal accent). */
+:where(.console) {
+  --background: oklch(0.985 0.002 247);
+  --foreground: oklch(0.21 0.02 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 255);
+  --muted: oklch(0.965 0.005 250);
+  --muted-foreground: oklch(0.5 0.02 255);
+  --border: oklch(0.92 0.006 250);
+  --input: oklch(0.9 0.008 250);
+  --ring: oklch(0.62 0.12 185);
+  --primary: oklch(0.52 0.11 185);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.008 250);
+  --secondary-foreground: oklch(0.25 0.02 255);
+  --accent: oklch(0.955 0.025 185);
+  --accent-foreground: oklch(0.32 0.07 185);
+  --destructive: oklch(0.58 0.2 27);
+  --success: oklch(0.55 0.13 150);
+  --warning: oklch(0.72 0.15 75);
+  --sidebar: oklch(0.2 0.025 255);
+  --sidebar-foreground: oklch(0.93 0.01 250);
+  --sidebar-muted: oklch(0.7 0.02 255);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+/* Minimal scoped base. :where() keeps specificity at zero. */
+:where(.console) {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.console) *,
+:where(.console) *::before,
+:where(.console) *::after {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+:where(.console) h1,
+:where(.console) h2,
+:where(.console) h3,
+:where(.console) h4,
+:where(.console) p,
+:where(.console) ul,
+:where(.console) ol,
+:where(.console) figure {
+  margin: 0;
+  padding: 0;
+}
+:where(.console) ul,
+:where(.console) ol {
+  list-style: none;
+}
+:where(.console) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.console) button,
+:where(.console) input,
+:where(.console) select,
+:where(.console) textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+:where(.console) button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.console) table {
+  border-collapse: collapse;
+  width: 100%;
+}
+:where(.console) :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

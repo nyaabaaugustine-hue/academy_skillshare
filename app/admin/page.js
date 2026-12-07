@@ -186,15 +186,15 @@ export default async function AdminOverviewPage() {
       icon: "✉",
     },
     {
-      label: "Learners in progress",
+      label: "Active learners",
       value: counts.learning,
-      meta: `${pipelineTotal} in the pipeline · ${counts.signed_up} not started`,
+      meta: `${pipelineTotal} in the pipeline · ${counts.signed_up} waiting`,
       href: "/admin/learners",
       tone: "green",
       icon: "◉",
     },
     {
-      label: "Learner app accounts",
+      label: "LMS students",
       value: platform.students,
       meta: `${platform.suspended} suspended · app accounts`,
       href: "/admin/students",

@@ -17,7 +17,7 @@ export default function DeleteAccountPage() {
           <div className="inner-hero-content">
             <div className="eyebrow"><span />ACCOUNT</div>
             <h1>Delete your <em>account.</em></h1>
-            <p>SkillBridge Academy (Android app and website). Parents and guardians can do this for a child&apos;s account too.</p>
+            <p>SkillBridge Academy (Android app and website). Parents and guardians can do this for a child's account too.</p>
           </div>
         </section>
 
@@ -38,7 +38,7 @@ export default function DeleteAccountPage() {
             <p style={muted}>
               Cannot sign in? Email <a href="mailto:support@skillbridgeacademy.tech?subject=Delete%20my%20account">support@skillbridgeacademy.tech</a> from
               the email address on the account (or, for a child, from the parent or guardian address we hold) with the subject
-              &quot;Delete my account&quot;. We will confirm it is you and delete the account within 30 days.
+              "Delete my account". We will confirm it is you and delete the account within 30 days.
             </p>
           </article>
 

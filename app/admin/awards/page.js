@@ -101,7 +101,7 @@ export default async function AdminAwardsPage({ searchParams }) {
                     <label className="admin-check"><input type="checkbox" name="public_share" defaultChecked={a.public_share} /><span>Public share</span></label>
                     <button type="submit" className="admin-button admin-button-quiet">Save</button>
                   </form>
-                  <form action="/api/admin/awards" method="post" style={{ marginTop: 8 }} data-confirm={`Delete "${a.award_title}" from the award log? This cannot be undone.`}>
+                  <form action="/api/admin/awards" method="post" style={{ marginTop: 8 }}>
                     <input type="hidden" name="id" value={a.id} />
                     <input type="hidden" name="intent" value="delete" />
                     <button type="submit" className="admin-button admin-button-danger">Delete</button>
