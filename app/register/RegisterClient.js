@@ -39,8 +39,6 @@ export default function RegisterClient() {
       return;
     }
     setError("");
-    setStep(0); // back to account submit? We'll instead submit now
-    // Actually submit full registration here:
     setStatus("sending");
     try {
       const result = await registerAccount({ name, email, password, guardianEmail });

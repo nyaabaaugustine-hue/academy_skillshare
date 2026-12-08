@@ -19,6 +19,17 @@ export type StudentRegistration = {
   needsEmailConfirmation: boolean;
 };
 
+/** Thrown by loginAccount when the address has not been verified yet. */
+export class EmailNotVerifiedError extends Error {
+  readonly email: string;
+
+  constructor(email: string) {
+    super("Your email is not verified yet.");
+    this.name = "EmailNotVerifiedError";
+    this.email = email;
+  }
+}
+
 const PENDING_GUARDIAN_INVITE_KEY = "skillsbridge.pending-guardian-invite";
 const normaliseEmail = (value: string) => value.trim().toLowerCase();
 const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -174,8 +185,46 @@ export async function loginAccount(
   if (!validEmail(email)) throw new Error("Enter a valid email address.");
 
   const { data, error } = await authClient.signIn.email({ email, password });
-  if (error) throw new Error(error.message);
+  if (error) {
+    const code = String((error as { code?: string }).code ?? "").toUpperCase();
+    if (
+      code === "EMAIL_NOT_VERIFIED" ||
+      /not verified/i.test(String(error.message ?? ""))
+    ) {
+      throw new EmailNotVerifiedError(email);
+    }
+    throw new Error(error.message);
+  }
   if (!data?.user) throw new Error("Sign-in did not complete. Please try again.");
+  return accountFromUser(data.user);
+}
+
+/**
+ * Confirms the 6-digit email code, then signs in with the password the person
+ * already typed. Signing in explicitly means this works whether or not the
+ * verification step itself opened a session.
+ */
+export async function verifyEmailAndSignIn(
+  emailInput: string,
+  otpInput: string,
+  password: string,
+): Promise<WebAccount> {
+  const email = normaliseEmail(emailInput);
+  const otp = otpInput.trim();
+  if (!validEmail(email)) throw new Error("Enter a valid email address.");
+  if (!/^\d{6}$/.test(otp)) throw new Error("Enter the 6-digit email code.");
+
+  const { error } = await authClient.emailOtp.verifyEmail({ email, otp });
+  if (error) throw new Error(error.message);
+
+  const { data, error: signInError } = await authClient.signIn.email({
+    email,
+    password,
+  });
+  if (signInError) throw new Error(signInError.message);
+  if (!data?.user) {
+    throw new Error("Your email was verified. Please sign in to continue.");
+  }
   return accountFromUser(data.user);
 }
 
